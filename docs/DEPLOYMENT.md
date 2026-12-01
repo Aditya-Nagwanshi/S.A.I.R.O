@@ -79,6 +79,35 @@ checks the browser `Origin` header even for same-origin traffic.
 Terminate TLS at a reverse proxy or platform edge. Browsers only grant
 microphone access in a secure context (`https://` or `localhost`).
 
+### Render blueprint (free)
+
+`render.yaml` deploys the whole app as one free Render web service:
+
+1. Render dashboard → **New +** → **Blueprint**.
+2. Connect `Aditya-Nagwanshi/S.A.I.R.O` and apply the detected service.
+3. When prompted, paste `GEMINI_API_KEY` (server-side only) and choose an
+   `ACCESS_CODE` for the clearance dialog. Leave the access code empty only if
+   you accept that anyone with the URL can use your Gemini quota.
+4. Wait for the build, then open `https://<service>.onrender.com`.
+
+The blueprint sets `NODE_ENV=production`, `SERVE_FRONTEND=true`, `TRUST_PROXY=1`,
+generates `SESSION_SECRET`, and builds both workspaces. `RENDER_EXTERNAL_URL` is
+trusted automatically, so CORS and the WebSocket origin check accept the
+generated onrender.com URL without hardcoding it. If you attach a custom domain,
+add it to `CORS_ORIGINS` in the Render dashboard.
+
+Free-plan behaviour:
+
+- The service sleeps after 15 minutes without traffic. The next visit pays a
+  cold start of roughly 30–60 seconds, then voice and typing behave normally.
+- 512 MB RAM and a shared CPU are enough for this relay; the 3D work happens in
+  the visitor's browser.
+- No persistent disk. Sessions and transcripts are in memory and are cleared by
+  a restart or sleep; this app intentionally stores no recordings.
+- Hosting is free, but Gemini API calls still count against your Google AI
+  Studio quota or billing. The app's own rate limits and `ACCESS_CODE` protect
+  that quota from casual visitors.
+
 ### Nginx example
 
 ```nginx

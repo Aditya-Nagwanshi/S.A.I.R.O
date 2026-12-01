@@ -48,6 +48,10 @@ const RawEnvSchema = z.object({
   CORS_ORIGINS: z.string().default('http://localhost:5173,http://127.0.0.1:5173'),
   SERVE_FRONTEND: bool(false),
   FRONTEND_DIST: z.string().default('../frontend/dist'),
+
+  // Injected by Render for every web service. It lets a single-service deploy
+  // allow its own generated https://*.onrender.com origin without hardcoding it.
+  RENDER_EXTERNAL_URL: z.string().trim().optional(),
 });
 
 export type AppConfig = {
@@ -116,6 +120,20 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
   const corsOrigins = raw.CORS_ORIGINS.split(',')
     .map((origin) => origin.trim())
     .filter(Boolean);
+
+  // A Render web service is served from a URL only known at runtime. Trusting
+  // that exact origin keeps the single-service deployment same-origin-secure
+  // without weakening the check to "*" or requiring the URL before first boot.
+  if (isProduction && raw.RENDER_EXTERNAL_URL) {
+    try {
+      const renderOrigin = new URL(raw.RENDER_EXTERNAL_URL).origin;
+      if (!corsOrigins.includes(renderOrigin)) corsOrigins.push(renderOrigin);
+    } catch {
+      // A malformed platform value must not prevent startup; CORS_ORIGINS still
+      // applies and the misconfiguration will surface as a 403.
+    }
+  }
+
   if (corsOrigins.includes('*') && isProduction) {
     throw new Error('CORS_ORIGINS cannot be "*" in production. List explicit origins.');
   }

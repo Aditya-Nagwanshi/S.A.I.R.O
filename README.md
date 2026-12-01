@@ -154,6 +154,18 @@ npm run dev
 Click **ENGAGE UPLINK**, grant microphone access and speak. Typed directives
 work without a microphone.
 
+### Deploy free on Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Aditya-Nagwanshi/S.A.I.R.O)
+
+The included `render.yaml` runs the frontend and the Node relay as a single free
+web service. During setup, enter your `GEMINI_API_KEY` and an `ACCESS_CODE`.
+Render generates the session secret, serves the app over HTTPS and derives CORS
+from its own URL. Free instances sleep after 15 minutes idle, so the first visit
+after a quiet period takes roughly 30–60 seconds to wake. Hosting is free;
+Gemini usage remains subject to your Google AI Studio quota. Full steps:
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md#render-blueprint-free).
+
 ---
 
 ## Configuration

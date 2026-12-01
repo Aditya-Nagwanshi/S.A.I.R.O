@@ -1,0 +1,35 @@
+{
+  "name": "sairo-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "S.A.I.R.O. — Sentient Artificial Intelligence for Reasoning & Operations. A cinematic, Gemini-powered realtime voice assistant.",
+  "license": "MIT",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n SAIRO-SERVER,SAIRO-CLIENT -c cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "typecheck": "npm run typecheck -w backend && npm run typecheck -w frontend",
+    "lint": "npm run lint -w backend && npm run lint -w frontend",
+    "test": "npm run test -w backend && npm run test -w frontend",
+    "test:e2e": "npm run test:e2e -w frontend",
+    "test:live": "npm run test:live -w backend",
+    "security:scan": "node scripts/security-scan.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build && npm run security:scan"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "protobufjs": true
+  }
+}

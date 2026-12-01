@@ -28,7 +28,7 @@ export function securityHeaders(config: AppConfig): RequestHandler {
             imgSrc: ["'self'", 'data:', 'blob:'],
             mediaSrc: ["'self'", 'blob:'],
             connectSrc: ["'self'", 'ws:', 'wss:'],
-            workerSrc: ["'self'", 'blob:'],
+            workerSrc: ["'self'"],
             frameAncestors: ["'none'"],
             baseUri: ["'self'"],
             formAction: ["'self'"],

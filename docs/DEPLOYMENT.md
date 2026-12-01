@@ -287,6 +287,7 @@ npm run test:live
 | Voice connects then closes | Model unavailable for the account/region | Set `GEMINI_LIVE_MODEL` to a Live model available to you, restart, re-run `npm run test:live`. |
 | WebSocket 401 | Missing/expired token or wrong session secret after restart | Reload; confirm `SESSION_SECRET` is stable across restarts. |
 | 403 on WebSocket | Origin not in `CORS_ORIGINS` | Add the exact scheme + host + port. |
+| `Failed to load worklet module script: blob:…` | Old build that registered AudioWorklets from `URL.createObjectURL` while the CSP is `script-src 'self'` | Redeploy the current build; worklets are now served from `/worklets/sairo-audio.js`. Confirm with `curl -I https://<host>/worklets/sairo-audio.js`. |
 | TTS unavailable | `ENABLE_TTS=false`, quota, or TTS model access | Check capabilities in `/api/health`; typed replies still stream. |
 | `SESSION_SECRET must be set` at boot | Production without a secret | Generate one and restart. |
 | E2E fails to start server | Playwright browser missing or port 4173 busy | Install Chromium; stop the conflicting preview. |

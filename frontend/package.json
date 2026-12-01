@@ -16,10 +16,8 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "@react-three/postprocessing": "^3.0.4",
     "framer-motion": "^12.23.26",
     "lucide-react": "^0.555.0",
-    "postprocessing": "^6.38.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",

@@ -58,7 +58,7 @@ flowchart LR
 
   subgraph Google["Google Gemini"]
     GL["Live API<br/>gemini-3.8-live"]
-    GT["Text API<br/>gemini-4-hydrogen"]
+    GT["Text API<br/>gemini-3.8-flash"]
     TT["TTS API<br/>gemini-3.8-flash-tts"]
   end
 
@@ -165,8 +165,8 @@ Server configuration lives in `backend/.env` (see
 | --- | --- | --- |
 | `GEMINI_API_KEY` | — | **Required.** Server-side Gemini key. Never exposed. |
 | `GEMINI_LIVE_MODEL` | `gemini-3.8-live` | Native-audio Live model. |
-| `GEMINI_TEXT_MODEL` | `gemini-4-hydrogen` | Typed fallback / chat model. |
-| `GEMINI_TEXT_FALLBACK_MODEL` | `gemini-3.8-flash` | Used only if the primary text model is temporarily unavailable before emitting text. |
+| `GEMINI_TEXT_MODEL` | `gemini-3.8-flash` | Typed fallback / chat model. |
+| `GEMINI_TEXT_FALLBACK_MODEL` | `gemini-3.5-flash` | Used only if the primary text model is unavailable or stalls before emitting text. |
 | `GEMINI_TTS_MODEL` | `gemini-3.8-flash-tts` | Optional typed-reply narration. |
 | `DEFAULT_VOICE` | `Charon` | Default prebuilt voice. |
 | `SESSION_SECRET` | ephemeral in dev | HMAC signing secret. Required in production. |

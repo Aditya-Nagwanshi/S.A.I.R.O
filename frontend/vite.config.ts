@@ -39,7 +39,6 @@ export default defineConfig({
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined;
           if (id.includes('framer-motion')) return 'motion';
-          if (id.includes('postprocessing')) return 'post';
           if (
             id.includes('node_modules/three') ||
             id.includes('@react-three/fiber') ||

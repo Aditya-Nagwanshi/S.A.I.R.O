@@ -126,6 +126,14 @@ $env:VITE_API_BASE_URL='https://api.example.com'; npm run build -w frontend
 Serve `frontend/dist` from your static host. The WebSocket URL is derived from
 the same base, so `https://api.example.com` yields `wss://api.example.com/ws/live`.
 
+> **GitHub Pages and other static-only hosts** can serve the frontend but cannot
+> run the Node relay, WebSocket upgrade or Gemini credential. If you publish to
+> Pages, deploy the backend separately (Render, Fly.io, Railway, a VPS or any
+> container platform) and build with `VITE_API_BASE_URL` pointing at it. For a
+> sub-path such as `https://user.github.io/SAIRO/`, also set
+> `VITE_BASE_PATH=/SAIRO/` at build time. The simplest production setup remains
+> Option A: one Node service that serves both the built frontend and `/api`.
+
 Backend settings:
 
 ```dotenv

@@ -159,16 +159,27 @@ and sanitised before insertion.
 ## 7. Rendering pipeline
 
 - The 3D scene is lazy-loaded in its own chunk, so the HUD paints first.
-- All geometry is procedural: particles, network links, rings, shells, arcs,
-  waves, dust, a vertical light shaft and a grounding grid.
-- Custom GLSL shaders handle additive energy, fresnel shells, pulse rings and
-  particle drift. No external textures or copied visual assets are used.
+- All geometry is procedural: a plasma nucleus, hollow particle shells, network
+  links, tube and dashed rings, filament shells, orbital arcs, spherical energy
+  pulses, dust, a vertical light shaft and a grounding grid.
+- The nucleus is opaque and writes depth. Every ring, particle and shell segment
+  behind it is genuinely occluded, while near segments draw over it. That
+  near/far separation is the scene's main volumetric cue.
+- Ring and line shaders derive a front/back term from view-space depth, so the
+  far half of each orbital plane is dimmer than the near half. Tube rings carry
+  real thickness and a travelling energy head.
+- The particle field is distributed across nested hollow shells with
+  differential orbital shear and distance fog; a filled ball would project into
+  a flat disc. The camera drifts on a slow orbit so parallax separates layers.
+- Custom GLSL shaders handle plasma shading, fresnel shells, segmented rings
+  and particle drift. No external textures or copied visual assets are used.
 - Audio analyser values drive intensity, bass and mid uniforms. Phase changes
   drive palette, spin and intensity targets, interpolated per frame.
-- `prefers-reduced-motion` forces the low tier, a slower core and no parallax.
-- The quality tier caps particle/dust/link counts, segments, DPR and antialias.
-  Bloom-style glow is achieved with additive shaders and CSS to avoid the cost
-  of a post-processing pass on integrated graphics.
+- `prefers-reduced-motion` forces the low tier, a slower core, a fixed camera
+  and no pointer parallax.
+- The quality tier caps particle/dust/link counts, shell detail, ring segments,
+  DPR and antialias. Bloom-style glow is achieved with additive shaders and CSS
+  to avoid the cost of a post-processing pass on integrated graphics.
 
 ## 8. State ownership
 

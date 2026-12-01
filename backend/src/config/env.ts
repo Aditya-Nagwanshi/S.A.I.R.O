@@ -26,8 +26,8 @@ const RawEnvSchema = z.object({
 
   GEMINI_API_KEY: z.string().trim().default(''),
   GEMINI_LIVE_MODEL: z.string().trim().default('gemini-3.8-live'),
-  GEMINI_TEXT_MODEL: z.string().trim().default('gemini-4-hydrogen'),
-  GEMINI_TEXT_FALLBACK_MODEL: z.string().trim().default('gemini-3.8-flash'),
+  GEMINI_TEXT_MODEL: z.string().trim().default('gemini-3.8-flash'),
+  GEMINI_TEXT_FALLBACK_MODEL: z.string().trim().default('gemini-3.5-flash'),
   GEMINI_TTS_MODEL: z.string().trim().default('gemini-3.8-flash-tts'),
   DEFAULT_VOICE: z.string().trim().default('Charon'),
   ENABLE_TTS: bool(true),

@@ -20,6 +20,11 @@ The Gemini API key never leaves the server.
   (16 kHz PCM16 uplink, 24 kHz PCM16 downlink). No STT→LLM→TTS stitching.
 - **Hindi · English · Hinglish** — automatic language detection plus explicit
   `en-IN`, `hi-IN` and mixed-language modes, including Devanagari transcripts.
+  Hindi sessions pin `languageCode=hi-IN` for an Indian accent, and Indian names
+  are pronounced naturally rather than anglicised.
+- **Operator identity** — S.A.I.R.O. knows its creator and operator, **Aditya**
+  of Darbhanga, Bihar, and addresses the operator by name. Answers are generated
+  from the server-side operator profile, not from canned strings.
 - **Cinematic 3D core** — an original procedural holographic structure built
   from particles, network links, concentric rings, shells, arcs, energy waves
   and depth layers. It reacts to live microphone and playback levels and morphs

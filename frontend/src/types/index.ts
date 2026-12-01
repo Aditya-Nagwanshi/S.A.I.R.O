@@ -157,7 +157,7 @@ export const DEFAULT_SETTINGS: SairoSettings = {
   customPersona: '',
   language: 'auto',
   responseStyle: 'balanced',
-  userName: '',
+  userName: 'Aditya',
   graphics: 'auto',
   accent: 'cyan',
   reducedMotion: false,

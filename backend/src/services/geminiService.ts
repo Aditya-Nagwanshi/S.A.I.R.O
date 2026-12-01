@@ -76,11 +76,22 @@ export class GeminiService {
       });
     }
 
+    // Pin the synthesis language when the operator chose one. Without it the
+    // native-audio model sometimes renders Hindi with an English accent; for
+    // auto/Hinglish we leave it unset so the model mirrors the speaker.
+    const speechLanguage =
+      settings.language === 'hi-IN'
+        ? 'hi-IN'
+        : settings.language === 'en-IN'
+          ? 'en-IN'
+          : undefined;
+
     const config = {
       responseModalities: [Modality.AUDIO],
       temperature: 0.9,
       topP: 0.95,
       speechConfig: {
+        ...(speechLanguage ? { languageCode: speechLanguage } : {}),
         voiceConfig: {
           prebuiltVoiceConfig: { voiceName: settings.voice },
         },
@@ -188,6 +199,21 @@ export class GeminiService {
             yield text;
           }
         }
+        if (!emitted) {
+          // A 200 with no text is not an answer. Treat it as an outage so the
+          // next model gets a turn, instead of ending the SSE stream silently
+          // and leaving the operator staring at an empty reply.
+          lastError = new AppError(
+            'GEMINI_UNAVAILABLE',
+            'The AI service returned an empty answer. Retry when the channel settles.',
+            { status: 503, retryable: true },
+          );
+          logger.warn('Gemini text stream returned no text', {
+            model,
+            remainingModels: models.length - index - 1,
+          });
+          continue;
+        }
         return;
       } catch (error) {
         const mapped = mapGeminiError(error);
@@ -233,6 +259,14 @@ export class GeminiService {
         status: 403,
       });
     }
+    // Devanagari text is spoken with an Indian Hindi delivery; the voice model
+    // otherwise leans English on names such as Aditya, Darbhanga and Bihar.
+    const styleHint = [
+      style,
+      /[\u0900-\u097F]/.test(text) ? 'natural Indian Hindi pronunciation, no English accent' : '',
+    ]
+      .filter(Boolean)
+      .join(', ');
     try {
       const interaction = await this.ai.interactions.create({
         model: this.config.gemini.ttsModel,
@@ -243,7 +277,7 @@ export class GeminiService {
               {
                 type: 'text',
                 text,
-                annotations: [{ type: 'speech_metadata', style: buildTtsStyle(style) }],
+                annotations: [{ type: 'speech_metadata', style: buildTtsStyle(styleHint || undefined) }],
               },
             ],
           },

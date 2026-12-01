@@ -133,15 +133,19 @@ and offers an export. No audio is recorded.
 System instructions are assembled **server-side** from:
 
 - the immutable S.A.I.R.O. identity and safety boundaries,
+- the operator profile (creator/operator **Aditya**, from Darbhanga, Bihar),
 - the selected persona modifier (`strategist`, `analyst`, `maverick`, `custom`),
 - language policy (`auto`, `en-IN`, `hi-IN`, `hinglish`),
 - response-length preference,
-- optional operator name,
+- optional operator name (defaults to `Aditya`),
 - user-authored memory notes, explicitly fenced as untrusted context.
 
 No reply text is hard-coded. The personality is behavioural guidance to Gemini,
 not a scripted response bank. Custom persona text and memory are length-limited
-and sanitised before insertion.
+and sanitised before insertion. Questions such as "who created you" or "who is
+Aditya" are answered by the model from the operator profile, never from a fixed
+string. When the language is `hi-IN`, the Live session pins `languageCode` to
+`hi-IN` so Hindi is synthesised with an Indian accent rather than an English one.
 
 ## 6. Reconnection and resumption
 

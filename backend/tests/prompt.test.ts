@@ -60,6 +60,29 @@ describe('S.A.I.R.O. system instruction', () => {
     expect(prompt).not.toContain('\u0000');
   });
 
+  it('names the creator and operator, with hometown and Hindi pronunciation guidance', () => {
+    const prompt = buildSystemInstruction(base);
+    expect(prompt).toContain('Your creator, builder and operator is Aditya');
+    expect(prompt).toContain('Darbhanga');
+    expect(prompt).toContain('Bihar');
+    expect(prompt).toContain('Do not credit a company');
+    expect(prompt).toContain('आदित्य');
+    expect(prompt).toContain('दरभंगा');
+    expect(prompt).toContain('बिहार');
+    // The operator name defaults to Aditya even when the client sends none.
+    expect(prompt).toContain('Address the user as "Aditya"');
+  });
+
+  it('lets an explicit operator name override the default', () => {
+    const prompt = buildSystemInstruction({ ...base, userName: 'Meera' });
+    expect(prompt).toContain('as "Meera"');
+  });
+
+  it('does not invent extra biography for the creator', () => {
+    const prompt = buildSystemInstruction(base);
+    expect(prompt).toContain('Never invent further biography');
+  });
+
   it('builds a cinematic TTS style direction', () => {
     expect(buildTtsStyle()).toContain('deep, confident, composed');
     expect(buildTtsStyle('urgent')).toContain('urgent');
